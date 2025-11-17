@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Mohamed Store</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="profile-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">M</div>
+                    <span class="logo-text">Mohamed Store</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#products" class="nav-link">Shop</a>
+                    <a href="#orders" class="nav-link">Orders</a>
+                </nav>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+                    <button class="search-btn" onclick="handleSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="user-menu">
+                    <div class="cart-icon" onclick="showCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="userMenuBtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">Account</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown-menu" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> My Account</a>
+                            <a href="#orders"><i class="fas fa-box"></i> Orders</a>
+                            <a href="#wishlist"><i class="fas fa-heart"></i> Wishlist</a>
+                            <hr>
+                            <a href="#" onclick="handleSignOut()"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Page Content -->
+    <div class="profile-page-wrapper">
+        <div class="container">
+            <div class="profile-layout">
+                <!-- Sidebar Navigation -->
+                <aside class="profile-sidebar">
+                    <div class="sidebar-header">
+                        <div class="sidebar-avatar">
+                            <div class="avatar-circle">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="sidebar-user-info">
+                            <h3 id="sidebarUserName">Welcome</h3>
+                            <p id="sidebarUserEmail">user@example.com</p>
+                        </div>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <a href="#dashboard" class="sidebar-nav-item active" data-section="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#account" class="sidebar-nav-item" data-section="account">
+                            <i class="fas fa-user"></i>
+                            <span>Account Information</span>
+                        </a>
+                        <a href="#orders" class="sidebar-nav-item" data-section="orders">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>My Orders</span>
+                            <span class="badge" id="ordersBadge">0</span>
+                        </a>
+                        <a href="#addresses" class="sidebar-nav-item" data-section="addresses">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Addresses</span>
+                        </a>
+                        <a href="#payments" class="sidebar-nav-item" data-section="payments">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payment Methods</span>
+                        </a>
+                        <a href="#wishlist" class="sidebar-nav-item" data-section="wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span>Wishlist</span>
+                            <span class="badge" id="wishlistBadge">0</span>
+                        </a>
+                        <a href="#settings" class="sidebar-nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="profile-content">
+                    <!-- Dashboard Section -->
+                    <section class="profile-section active" id="dashboard-section">
+                        <div class="section-header">
+                            <h1>Dashboard</h1>
+                            <p class="section-subtitle">Welcome back! Here's an overview of your account.</p>
+                        </div>
+                        
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon orders">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="dashboardOrders">0</h3>
+                                    <p>Total Orders</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="dashboardPending">0</h3>
+                                    <p>Pending Orders</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon wishlist">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="dashboardWishlist">0</h3>
+                                    <p>Wishlist Items</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="dashboardCart">0</h3>
+                                    <p>Cart Items</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-content">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h2>Recent Orders</h2>
+                                    <a href="#orders" class="view-all">View All</a>
+                                </div>
+                                <div class="recent-orders" id="recentOrders">
+                                    <div class="empty-state-small">
+                                        <i class="fas fa-shopping-bag"></i>
+                                        <p>No orders yet</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h2>Account Quick Actions</h2>
+                                </div>
+                                <div class="quick-actions">
+                                    <button class="action-btn" onclick="showSection('account')">
+                                        <i class="fas fa-edit"></i>
+                                        <span>Edit Profile</span>
+                                    </button>
+                                    <button class="action-btn" onclick="showSection('addresses')">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Add Address</span>
+                                    </button>
+                                    <button class="action-btn" onclick="showSection('payments')">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>Add Payment</span>
+                                    </button>
+                                    <button class="action-btn" onclick="showSection('settings')">
+                                        <i class="fas fa-lock"></i>
+                                        <span>Change Password</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Account Information Section -->
+                    <section class="profile-section" id="account-section">
+                        <div class="section-header">
+                            <h1>Account Information</h1>
+                            <p class="section-subtitle">Manage your personal information and preferences.</p>
+                        </div>
+                        
+                        <div class="account-form-card">
+                            <form id="accountForm" class="account-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" value="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" value="" readonly>
+                                    <small>Email cannot be changed</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateOfBirth">Date of Birth</label>
+                                    <input type="date" id="dateOfBirth" name="dateOfBirth" value="">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <button type="button" class="btn btn-secondary" onclick="resetAccountForm()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Orders Section -->
+                    <section class="profile-section" id="orders-section">
+                        <div class="section-header">
+                            <h1>My Orders</h1>
+                            <p class="section-subtitle">View and track your order history.</p>
+                        </div>
+                        
+                        <div class="orders-list" id="ordersList">
+                            <div class="empty-state">
+                                <i class="fas fa-shopping-bag"></i>
+                                <h3>No orders yet</h3>
+                                <p>Start shopping to see your orders here</p>
+                                <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Addresses Section -->
+                    <section class="profile-section" id="addresses-section">
+                        <div class="section-header">
+                            <h1>My Addresses</h1>
+                            <p class="section-subtitle">Manage your shipping and billing addresses.</p>
+                        </div>
+                        
+                        <div class="addresses-list" id="addressesList">
+                            <div class="address-card">
+                                <div class="address-header">
+                                    <h3>Default Address</h3>
+                                    <div class="address-actions">
+                                        <button class="btn-icon" onclick="editAddress(1)"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon" onclick="deleteAddress(1)"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="address-content" id="defaultAddress">
+                                    <p>No address added yet</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" onclick="showAddAddressModal()">
+                                <i class="fas fa-plus"></i> Add New Address
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Payment Methods Section -->
+                    <section class="profile-section" id="payments-section">
+                        <div class="section-header">
+                            <h1>Payment Methods</h1>
+                            <p class="section-subtitle">Manage your saved payment methods.</p>
+                        </div>
+                        
+                        <div class="payments-list" id="paymentsList">
+                            <div class="payment-card">
+                                <div class="payment-info">
+                                    <i class="fas fa-credit-card"></i>
+                                    <div>
+                                        <h3>No payment methods</h3>
+                                        <p>Add a payment method to checkout faster</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" onclick="showAddPaymentModal()">
+                                <i class="fas fa-plus"></i> Add Payment Method
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Wishlist Section -->
+                    <section class="profile-section" id="wishlist-section">
+                        <div class="section-header">
+                            <h1>My Wishlist</h1>
+                            <p class="section-subtitle">Items you've saved for later.</p>
+                        </div>
+                        
+                        <div class="wishlist-grid" id="wishlistGrid">
+                            <div class="empty-state">
+                                <i class="fas fa-heart"></i>
+                                <h3>Your wishlist is empty</h3>
+                                <p>Start adding items you love!</p>
+                                <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Settings Section -->
+                    <section class="profile-section" id="settings-section">
+                        <div class="section-header">
+                            <h1>Account Settings</h1>
+                            <p class="section-subtitle">Manage your account security and preferences.</p>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h2>Change Password</h2>
+                            <form id="passwordForm" class="settings-form">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" name="currentPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" name="newPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Password</button>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <h2>Notification Preferences</h2>
+                            <div class="settings-list">
+                                <div class="setting-item">
+                                    <div>
+                                        <h3>Email Notifications</h3>
+                                        <p>Receive updates about your orders and account</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div>
+                                        <h3>Order Updates</h3>
+                                        <p>Get notified when your order status changes</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div>
+                                        <h3>Promotional Emails</h3>
+                                        <p>Receive special offers and discounts</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="modal-close" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItems"></div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="checkout()">
+                    <i class="fas fa-credit-card"></i> Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">M</div>
+                        <span class="logo-text">Mohamed Store</span>
+                    </div>
+                    <p>Your trusted destination for quality products.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#products">Shop</a></li>
+                        <li><a href="#orders">Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mohamed Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-simple.js"></script>
+    <script type="module" src="assets/js/profile.js"></script>
+</body>
+</html>

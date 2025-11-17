@@ -3,7 +3,7 @@
 
 // Your actual Supabase project credentials
 const supabaseUrl = 'https://hvxynnoijkwfxscmtcew.supabase.co'
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2eHlubm9paWp3ZnhzY210Y2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQ3MzQ0MDAsImV4cCI6MjA1MDMxMDQwMH0.Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8''
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2eHlubm9paWp3ZnhzY210Y2V3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQ3MzQ0MDAsImV4cCI6MjA1MDMxMDQwMH0.Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8Ej8'
 
 // Wait for supabase to be available from CDN
 let supabaseClient;
