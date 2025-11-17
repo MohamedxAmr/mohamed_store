@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Country Loading</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        #countryList { max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; }
+        .country-item { padding: 5px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <h1>Country Loading Test</h1>
+    <div id="testResults"></div>
+    <div id="countryList"></div>
+
+    <script>
+        async function testCountryLoading() {
+            const resultsDiv = document.getElementById('testResults');
+            const countryListDiv = document.getElementById('countryList');
+            
+            try {
+                resultsDiv.innerHTML = '<div class="test-result">Loading countries...</div>';
+                
+                const response = await fetch('/mohamed-store-website/assets/data/country-codes.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const countries = await response.json();
+                
+                resultsDiv.innerHTML = `<div class="test-result success">✅ Successfully loaded ${countries.length} countries!</div>`;
+                
+                // Display first 20 countries
+                countryListDiv.innerHTML = countries.slice(0, 20).map(country => 
+                    `<div class="country-item">${country.dialCode} ${country.name}</div>`
+                ).join('');
+                
+                if (countries.length > 20) {
+                    countryListDiv.innerHTML += `<div class="country-item">... and ${countries.length - 20} more countries</div>`;
+                }
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="test-result error">❌ Error: ${error.message}</div>`;
+                console.error('Country loading error:', error);
+            }
+        }
+        
+        // Run test on page load
+        testCountryLoading();
+    </script>
+</body>
+</html>

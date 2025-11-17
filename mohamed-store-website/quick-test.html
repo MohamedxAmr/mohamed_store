@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Supabase Test</title>
+</head>
+<body>
+    <h1>Quick Supabase Test</h1>
+    <p>Open browser console (F12) to see test results</p>
+    <div id="results"></div>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-simple.js"></script>
+    <script>
+        async function runTests() {
+            console.log('🔧 Testing Supabase Connection...');
+            console.log('URL:', window.supabaseClient.supabaseUrl);
+            console.log('Key:', window.supabaseClient.supabaseKey.substring(0, 20) + '...');
+
+            // Test 1: Basic connection
+            try {
+                const { data, error } = await window.supabaseClient.from('user_profiles').select('count').limit(1);
+                if (error) {
+                    console.error('❌ Connection failed:', error);
+                } else {
+                    console.log('✅ Connection successful!');
+                }
+            } catch (err) {
+                console.error('❌ Connection error:', err);
+            }
+
+            // Test 2: Check tables
+            const tables = ['categories', 'products', 'user_profiles'];
+            for (const table of tables) {
+                try {
+                    const { data, error } = await window.supabaseClient.from(table).select('*').limit(1);
+                    if (error) {
+                        console.error(`❌ Table ${table}:`, error.message);
+                    } else {
+                        console.log(`✅ Table ${table}: OK`);
+                    }
+                } catch (err) {
+                    console.error(`❌ Table ${table} error:`, err.message);
+                }
+            }
+
+            // Test 3: Authentication
+            try {
+                const { data: { user } } = await window.supabaseClient.auth.getUser();
+                console.log('👤 Current user:', user ? user.email : 'Not logged in');
+            } catch (err) {
+                console.error('❌ Auth error:', err);
+            }
+
+            console.log('🏁 Test complete!');
+        }
+
+        // Run tests when page loads
+        runTests();
+    </script>
+</body>
+</html>

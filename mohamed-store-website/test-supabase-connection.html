@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase Connection Test - Mohamed Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .error { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        .info { background: #d1ecf1; border-color: #bee5eb; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Supabase Connection Test</h1>
+        <p>This page will test your Supabase connection and database setup.</p>
+
+        <div class="test-section info">
+            <h3>📋 Configuration</h3>
+            <p><strong>URL:</strong> <span id="supabaseUrl">Loading...</span></p>
+            <p><strong>Key:</strong> <span id="supabaseKey">Loading...</span></p>
+        </div>
+
+        <div class="test-section">
+            <h3>🔗 Connection Test</h3>
+            <button onclick="testConnection()">Test Supabase Connection</button>
+            <div id="connectionResult" class="log"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Database Tables Test</h3>
+            <button onclick="testTables()">Test Database Tables</button>
+            <div id="tablesResult" class="log"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>👤 Authentication Test</h3>
+            <button onclick="testAuth()">Test Authentication</button>
+            <div id="authResult" class="log"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📝 Insert Test Data</h3>
+            <button onclick="testInsert()">Test Data Insert</button>
+            <div id="insertResult" class="log"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📖 Read Test Data</h3>
+            <button onclick="testRead()">Test Data Read</button>
+            <div id="readResult" class="log"></div>
+        </div>
+    </div>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { supabase, db } from './assets/js/supabase-config.js';
+
+        // Display configuration
+        document.getElementById('supabaseUrl').textContent = supabase.supabaseUrl;
+        document.getElementById('supabaseKey').textContent = supabase.supabaseKey.substring(0, 20) + '...';
+
+        // Test connection
+        window.testConnection = async function() {
+            const result = document.getElementById('connectionResult');
+            result.textContent = 'Testing connection...';
+            
+            try {
+                const { data, error } = await supabase.from('user_profiles').select('count').limit(1);
+                if (error) {
+                    result.textContent = `❌ Connection failed: ${error.message}`;
+                    result.parentElement.className = 'test-section error';
+                } else {
+                    result.textContent = `✅ Connection successful!\nData: ${JSON.stringify(data, null, 2)}`;
+                    result.parentElement.className = 'test-section success';
+                }
+            } catch (err) {
+                result.textContent = `❌ Connection error: ${err.message}`;
+                result.parentElement.className = 'test-section error';
+            }
+        };
+
+        // Test tables
+        window.testTables = async function() {
+            const result = document.getElementById('tablesResult');
+            result.textContent = 'Testing database tables...';
+            
+            const tables = ['categories', 'products', 'user_profiles', 'cart', 'orders', 'order_items', 'reviews'];
+            const results = [];
+            
+            for (const table of tables) {
+                try {
+                    const { data, error } = await supabase.from(table).select('*').limit(1);
+                    if (error) {
+                        results.push(`❌ ${table}: ${error.message}`);
+                    } else {
+                        results.push(`✅ ${table}: OK`);
+                    }
+                } catch (err) {
+                    results.push(`❌ ${table}: ${err.message}`);
+                }
+            }
+            
+            result.textContent = results.join('\n');
+            result.parentElement.className = 'test-section ' + (results.some(r => r.includes('❌')) ? 'error' : 'success');
+        };
+
+        // Test authentication
+        window.testAuth = async function() {
+            const result = document.getElementById('authResult');
+            result.textContent = 'Testing authentication...';
+            
+            try {
+                // Test getting current user (should be null if not logged in)
+                const { data: { user } } = await supabase.auth.getUser();
+                result.textContent = `Current user: ${user ? user.email : 'Not logged in'}\nUser ID: ${user ? user.id : 'N/A'}`;
+                result.parentElement.className = 'test-section info';
+            } catch (err) {
+                result.textContent = `❌ Auth test failed: ${err.message}`;
+                result.parentElement.className = 'test-section error';
+            }
+        };
+
+        // Test insert
+        window.testInsert = async function() {
+            const result = document.getElementById('insertResult');
+            result.textContent = 'Testing data insert...';
+            
+            try {
+                // Test inserting a sample user profile
+                const testData = {
+                    user_id: 'test-user-' + Date.now(),
+                    first_name: 'Test',
+                    last_name: 'User',
+                    phone: '+1234567890',
+                    country: 'Test Country'
+                };
+                
+                const { data, error } = await supabase
+                    .from('user_profiles')
+                    .insert(testData);
+                
+                if (error) {
+                    result.textContent = `❌ Insert failed: ${error.message}`;
+                    result.parentElement.className = 'test-section error';
+                } else {
+                    result.textContent = `✅ Insert successful!\nData: ${JSON.stringify(data, null, 2)}`;
+                    result.parentElement.className = 'test-section success';
+                }
+            } catch (err) {
+                result.textContent = `❌ Insert error: ${err.message}`;
+                result.parentElement.className = 'test-section error';
+            }
+        };
+
+        // Test read
+        window.testRead = async function() {
+            const result = document.getElementById('readResult');
+            result.textContent = 'Testing data read...';
+            
+            try {
+                const { data, error } = await supabase
+                    .from('user_profiles')
+                    .select('*')
+                    .limit(5);
+                
+                if (error) {
+                    result.textContent = `❌ Read failed: ${error.message}`;
+                    result.parentElement.className = 'test-section error';
+                } else {
+                    result.textContent = `✅ Read successful!\nFound ${data.length} records:\n${JSON.stringify(data, null, 2)}`;
+                    result.parentElement.className = 'test-section success';
+                }
+            } catch (err) {
+                result.textContent = `❌ Read error: ${err.message}`;
+                result.parentElement.className = 'test-section error';
+            }
+        };
+
+        // Auto-run connection test on load
+        setTimeout(() => {
+            testConnection();
+        }, 1000);
+    </script>
+</body>
+</html>
